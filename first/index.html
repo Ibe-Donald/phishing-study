@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #003366; --bg: #f3f4f6; --border: #e5e7eb; --accent: #1a73e8; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; padding: 20px; }
+        .app-container { max-width: 1200px; margin: auto; display: flex; background: white; height: 90vh; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid var(--border); }
+        .sidebar { width: 380px; border-right: 1px solid var(--border); display: flex; flex-direction: column; background: #fff; }
+        .sidebar-header { padding: 24px; background: var(--primary); color: white; font-weight: 700; font-size: 1.2rem; }
+        .email-item { padding: 20px; border-bottom: 1px solid #f3f4f6; cursor: pointer; transition: all 0.2s; border-left: 4px solid transparent; }
+        .email-item:hover { background: #f9fafb; }
+        .email-item.active { background: #eff6ff; border-left-color: var(--accent); }
+        .sender-name { font-weight: 700; font-size: 0.95rem; display: block; color: #111827; margin-bottom: 4px; }
+        .email-sub { font-size: 0.85rem; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .viewer { flex: 1; padding: 48px; overflow-y: auto; background: #fff; }
+        .email-meta { border-bottom: 1px solid #f3f4f6; padding-bottom: 24px; margin-bottom: 32px; }
+        .subject-line { font-size: 1.75rem; font-weight: 800; color: #111827; margin-bottom: 16px; line-height: 1.2; }
+        .meta-text { font-size: 0.9rem; color: #4b5563; margin-bottom: 8px; }
+        .meta-text b { color: #111827; font-weight: 600; width: 60px; display: inline-block; }
+        .email-body { line-height: 1.8; color: #374151; font-size: 1.05rem; }
+        .cta-btn { display: inline-block; padding: 14px 28px; background: var(--accent); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; margin-top: 24px; }
+        .placeholder { color: #9ca3af; text-align: center; margin-top: 20%; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="sidebar">
+        <div class="sidebar-header">Mail Web</div>
+        <div class="email-item" onclick="load(this, 'legit_it')">
+            <span class="sender-name">IT Helpdesk</span>
+            <span class="email-sub">Update: New Campus Wifi Certificate</span>
+        </div>
+        <div class="email-item" onclick="load(this, 'phish')">
+            <span class="sender-name">IT-Support</span>
+            <span class="email-sub">⚠️ URGENT: Your account will be SUSPENDED</span>
+        </div>
+        <div class="email-item" onclick="load(this, 'legit_lib')">
+            <span class="sender-name">Library Services</span>
+            <span class="email-sub">Overdue Notice: Research Methods Volume 1</span>
+        </div>
+    </div>
+    <div class="viewer" id="viewer">
+        <div class="placeholder">Select an email to view content</div>
+    </div>
+</div>
+
+<script>
+    const emails = {
+        legit_it: {
+            sub: "Update: New Campus Wifi Certificate",
+            from: "IT Helpdesk &lt;helpdesk@sunderland.ac.uk&gt;",
+            to: "student@sunderland.ac.uk",
+            body: `<p>Dear Student,</p><p>We are updating the security certificates for the 'eduroam' network. No immediate action is required, but you may see a prompt to 'Trust' the new certificate on Monday.</p><p>Regards,<br><b>Campus IT Services</b></p>`
+        },
+        phish: {
+            sub: "⚠️ URGENT: Your university account will be SUSPENDED in 24 hours",
+            from: "IT-Support &lt;IT-Support@universty-sunderland.ac.uk&gt;",
+            to: "student@sunderland.ac.uk",
+            body: `<p>Dear Student,</p><p>Our system have detected that you're university account is showing <b>unusual login activity</b> and will be <b>SUSPENDED WITHIN 24 HOURS</b> if you do not verify your details immediately.</p><p>To avoid loosing access, click the button below NOW:</p><a href="../feedback.html?level=easy" class="cta-btn">✔ Verify My Account Now</a><p><b>IT Support Team</b></p>`
+        },
+        legit_lib: {
+            sub: "Overdue Notice: Research Methods Volume 1",
+            from: "Library Services &lt;library@sunderland.ac.uk&gt;",
+            to: "student@sunderland.ac.uk",
+            body: `<p>Hello,</p><p>Your loan for <i>Research Methods Volume 1</i> is now overdue. Please return it to the library drop-box or renew online.</p><a href="https://google.com" class="cta-btn">Renew Online</a>`
+        }
+    };
+    function load(el, id) {
+        document.querySelectorAll('.email-item').forEach(i => i.classList.remove('active'));
+        el.classList.add('active');
+        const e = emails[id];
+        document.getElementById('viewer').innerHTML = `<div class="email-meta"><div class="subject-line">${e.sub}</div><div class="meta-text"><b>From:</b> ${e.from}</div><div class="meta-text"><b>To:</b> ${e.to}</div><div class="meta-text"><b>Date:</b> Today, 09:31 AM</div></div><div class="email-body">${e.body}</div>`;
+    }
+</script>
+</body>
+</html>

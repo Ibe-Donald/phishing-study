@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #003366; --bg: #f3f4f6; --border: #e5e7eb; --accent: #1a73e8; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; padding: 20px; }
+        .app-container { max-width: 1200px; margin: auto; display: flex; background: white; height: 90vh; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid var(--border); }
+        .sidebar { width: 380px; border-right: 1px solid var(--border); display: flex; flex-direction: column; background: #fff; }
+        .sidebar-header { padding: 24px; background: var(--primary); color: white; font-weight: 700; font-size: 1.2rem; }
+        .email-item { padding: 20px; border-bottom: 1px solid #f3f4f6; cursor: pointer; transition: all 0.2s; border-left: 4px solid transparent; }
+        .email-item:hover { background: #f9fafb; }
+        .email-item.active { background: #eff6ff; border-left-color: var(--accent); }
+        .sender-name { font-weight: 700; font-size: 0.95rem; display: block; color: #111827; margin-bottom: 4px; }
+        .email-sub { font-size: 0.85rem; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .viewer { flex: 1; padding: 48px; overflow-y: auto; background: #fff; }
+        .email-meta { border-bottom: 1px solid #f3f4f6; padding-bottom: 24px; margin-bottom: 32px; }
+        .subject-line { font-size: 1.75rem; font-weight: 800; color: #111827; margin-bottom: 16px; line-height: 1.2; }
+        .meta-text { font-size: 0.9rem; color: #4b5563; margin-bottom: 8px; }
+        .meta-text b { color: #111827; font-weight: 600; width: 60px; display: inline-block; }
+        .email-body { line-height: 1.8; color: #374151; font-size: 1.05rem; }
+        .cta-btn { display: inline-block; padding: 14px 28px; background: var(--accent); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; margin-top: 24px; }
+        .placeholder { color: #9ca3af; text-align: center; margin-top: 20%; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="sidebar">
+        <div class="sidebar-header">Microsoft 365 Inbox</div>
+        <div class="email-item" onclick="load(this, 'legit')">
+            <span class="sender-name">Microsoft Security Team</span>
+            <span class="email-sub">Microsoft account security code: 882910</span>
+        </div>
+        <div class="email-item" onclick="load(this, 'phish')">
+            <span class="sender-name">Microsoft 365 Alerts</span>
+            <span class="email-sub">Action Required: Unusual sign-in detected</span>
+        </div>
+    </div>
+    <div class="viewer" id="viewer">
+        <div class="placeholder">Select an email to view content</div>
+    </div>
+</div>
+
+<script>
+    const emails = {
+        legit: {
+            sub: "Microsoft security code",
+            from: "Microsoft Account Team &lt;account-security-noreply@accountprotection.microsoft.com&gt;",
+            to: "Students of University of Sunderland",
+            body: `<p>Hi Student,</p>
+                   <p>We received your request for a single-use code to use with your Microsoft account.</p>
+                   <p>Your code is: <b>882910</b></p>
+                   <p>If you didn't request this code, you can safely ignore this email. Someone else might have typed your email address by mistake.</p>
+                   <a href="https://google.com" class="cta-btn">This was me</a>`
+        },
+        phish: {
+            sub: "Action required: Unusual sign-in detected on your Microsoft 365 account",
+            from: "Microsoft 365 &lt;no-reply@microsoft365-alerts.com&gt;",
+            to: "Students of University of Sunderland",
+            body: `<p>Dear Student,</p>
+                   <p>We detected a sign-in to your Microsoft 365 account from an unrecognized device. For your security, we have temporarily restricted access to certain features until you verify this activity.</p>
+                   <div style="background:#f9fafb; border: 1px solid #e5e7eb; padding:20px; border-radius:8px; margin:20px 0; font-size:0.9rem;">
+                       <b>Location:</b> Sunderland, UK <br>
+                       <b>Device:</b> Windows 11 / Chrome 124.0.0<br>
+                       <b>Time:</b> April 27, 2026, 10:39 AM GMT
+                   </div>
+                   <p>If this was you, no action is required. If you don't recognize this activity, please secure your account immediately by reviewing your recent sign-ins:</p>
+                   <a href="../feedback.html?level=medium" class="cta-btn">Review Recent Activity</a>`
+        }
+    };
+    function load(el, id) {
+        document.querySelectorAll('.email-item').forEach(i => i.classList.remove('active'));
+        el.classList.add('active');
+        const e = emails[id];
+        document.getElementById('viewer').innerHTML = `
+            <div class="email-meta">
+                <div class="subject-line">${e.sub}</div>
+                <div class="meta-text"><b>From:</b> ${e.from}</div>
+                <div class="meta-text"><b>To:</b> ${e.to}</div>
+                <div class="meta-text"><b>Date:</b> April 27, 2026</div>
+            </div>
+            <div class="email-body">${e.body}</div>`;
+    }
+</script>
+</body>
+</html>

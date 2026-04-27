@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Alert</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #fff5f5; height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+        .feedback-card { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); max-width: 500px; text-align: center; border-bottom: 8px solid #dc3545; }
+        h1 { color: #842029; font-size: 1.6rem; margin: 15px 0; }
+        .red-flags { text-align: left; background: #f8f9fa; padding: 20px; border-radius: 12px; margin: 25px 0; border-left: 5px solid #dc3545; }
+        .red-flags ul { padding-left: 20px; margin: 0; color: #3c4043; line-height: 1.6; }
+        .btn-back { background: #003366; color: white; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: 600; display: inline-block; transition: 0.2s; }
+        .btn-back:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="feedback-card">
+        <div style="font-size: 3rem;">🚩</div>
+        <h1>Phishing Link Detected!</h1>
+        <p>In a real attack, your login credentials would have been stolen the moment you clicked that button.</p>
+        <div class="red-flags">
+            <strong>What you should have noticed:</strong>
+            <ul id="flag-list"></ul>
+        </div>
+        <a href="javascript:history.back()" class="btn-back">Return to Simulation</a>
+    </div>
+
+    <script>
+        const level = new URLSearchParams(window.location.search).get('level');
+        const flags = {
+            easy: ['Missing "i" in "universty-sunderland"', 'Grammar: "Our system have detected"', 'Aggressive use of ALL CAPS and urgency'],
+            medium: ['Sender domain was "@microsoft365-alerts.com"', 'The button pointed to a non-Microsoft website', 'Generic greeting used in a "Security" alert'],
+            hard: ['Used a hyphenated domain "@sunderland-staff.ac.uk"', 'Attackers use high-pressure academic contexts', 'Credential harvesting via a "Document Portal"']
+        };
+        (flags[level] || []).forEach(f => {
+            let li = document.createElement('li');
+            li.textContent = f;
+            document.getElementById('flag-list').appendChild(li);
+        });
+    </script>
+</body>
+</html>

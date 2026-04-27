@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Warning Banners Study</title>
+    <style>
+        body { font-family: sans-serif; padding: 2rem; background: #eee; }
+        .banner { padding: 1rem; margin-bottom: 2rem; border-radius: 4px; display: flex; align-items: center; gap: 1rem; border: 1px solid transparent; }
+        
+        /* Design Nudge A: Neutral/Informative */
+        .neutral { background: #e8f0fe; border-color: #1a73e8; color: #174ea6; }
+        
+        /* Design Nudge B: High Alert/Urgency */
+        .alarm { background: #fce8e6; border-color: #d93025; color: #a50e0e; font-weight: bold; }
+        
+        .icon { font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+    <h3>Nudge A: Informative (Low Friction)</h3>
+    <div class="banner neutral">
+        <span class="icon">ℹ️</span>
+        <div>This email originated from outside the university. Exercise caution with links.</div>
+    </div>
+
+    <h3>Nudge B: Alarming (High Friction)</h3>
+    <div class="banner alarm">
+        <span class="icon">⚠️</span>
+        <div>SECURITY ALERT: The sender's address does not match their claimed identity. Do not enter credentials.</div>
+    </div>
+</body>
+</html>
