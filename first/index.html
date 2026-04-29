@@ -5,7 +5,7 @@
     <title>Email</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root { --primary: #003366; --bg: #f3f4f6; --border: #e5e7eb; --accent: #1a73e8; }
+        :root { --primary: #1e2e3f; --bg: #f3f4f6; --border: #e5e7eb; --accent: #1a73e8; }
         body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; padding: 20px; }
         .app-container { max-width: 1200px; margin: auto; display: flex; background: white; height: 90vh; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid var(--border); }
         .sidebar { width: 380px; border-right: 1px solid var(--border); display: flex; flex-direction: column; background: #fff; }
@@ -23,24 +23,29 @@
         .email-body { line-height: 1.8; color: #374151; font-size: 1.05rem; }
         .cta-btn { display: inline-block; padding: 14px 28px; background: var(--accent); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; margin-top: 24px; }
         .placeholder { color: #9ca3af; text-align: center; margin-top: 20%; font-style: italic; }
+        
+        /* Banner Styles */
+        .nudge-banner { padding: 14px; border-radius: 8px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; font-size: 0.9rem; line-height: 1.4; }
+        .nudge-alarm { background: #fce8e6; border: 1px solid #d93025; color: #a50e0e; font-weight: 600; }
+        .nudge-neutral { background: #e8f0fe; border: 1px solid #1a73e8; color: #174ea6; }
     </style>
 </head>
 <body>
 
 <div class="app-container">
     <div class="sidebar">
-        <div class="sidebar-header">Mail Web</div>
+        <div class="sidebar-header">University Mail</div>
         <div class="email-item" onclick="load(this, 'legit_it')">
             <span class="sender-name">IT Helpdesk</span>
-            <span class="email-sub">Update: New Campus Wifi Certificate</span>
+            <span class="email-sub">Wifi Upgrade in Library Common Room</span>
         </div>
         <div class="email-item" onclick="load(this, 'phish')">
             <span class="sender-name">IT-Support</span>
-            <span class="email-sub">⚠️ URGENT: Your account will be SUSPENDED</span>
+            <span class="email-sub">⚠️ URGENT: Account Suspension Notice</span>
         </div>
         <div class="email-item" onclick="load(this, 'legit_lib')">
             <span class="sender-name">Library Services</span>
-            <span class="email-sub">Overdue Notice: Research Methods Volume 1</span>
+            <span class="email-sub">Your book loan is due tomorrow</span>
         </div>
     </div>
     <div class="viewer" id="viewer">
@@ -49,31 +54,53 @@
 </div>
 
 <script>
+    // RESEARCHER CONFIG: Set to 'alarm', 'neutral', or null
+    const activeNudgeType = 'alarm'; 
+
     const emails = {
         legit_it: {
-            sub: "Update: New Campus Wifi Certificate",
+            sub: "Wifi Upgrade in Library Common Room",
             from: "IT Helpdesk &lt;helpdesk@sunderland.ac.uk&gt;",
             to: "student@sunderland.ac.uk",
-            body: `<p>Dear Student,</p><p>We are updating the security certificates for the 'eduroam' network. No immediate action is required, but you may see a prompt to 'Trust' the new certificate on Monday.</p><p>Regards,<br><b>Campus IT Services</b></p>`
+            body: `<p>Hello,</p><p>The Wifi in the Library Common Room will be offline for 15 minutes today for a routine router upgrade. No action is required.</p><p>Regards,<br>IT Helpdesk</p>`
         },
         phish: {
             sub: "⚠️ URGENT: Your university account will be SUSPENDED in 24 hours",
             from: "IT-Support &lt;IT-Support@universty-sunderland.ac.uk&gt;",
             to: "student@sunderland.ac.uk",
-            body: `<p>Dear Student,</p><p>Our system have detected that you're university account is showing <b>unusual login activity</b> and will be <b>SUSPENDED WITHIN 24 HOURS</b> if you do not verify your details immediately.</p><p>To avoid loosing access, click the button below NOW:</p><a href="../feedback.html?level=easy" class="cta-btn">✔ Verify My Account Now</a><p><b>IT Support Team</b></p>`
+            body: `<p>Dear Student,</p><p>Our system have detected unusual login activity. Your account will be <b>SUSPENDED WITHIN 24 HOURS</b> if you do not verify.</p><a href="../feedback.html?level=easy" class="cta-btn">✔ Verify Account Now</a>`
         },
         legit_lib: {
-            sub: "Overdue Notice: Research Methods Volume 1",
+            sub: "Your book loan is due tomorrow",
             from: "Library Services &lt;library@sunderland.ac.uk&gt;",
             to: "student@sunderland.ac.uk",
-            body: `<p>Hello,</p><p>Your loan for <i>Research Methods Volume 1</i> is now overdue. Please return it to the library drop-box or renew online.</p><a href="https://google.com" class="cta-btn">Renew Online</a>`
+            body: `<p>Dear Student,</p><p>Your book is due. Please return or renew it online.</p><a href="https://google.com" class="cta-btn">Renew Online</a>`
         }
     };
+
     function load(el, id) {
         document.querySelectorAll('.email-item').forEach(i => i.classList.remove('active'));
         el.classList.add('active');
+        
         const e = emails[id];
-        document.getElementById('viewer').innerHTML = `<div class="email-meta"><div class="subject-line">${e.sub}</div><div class="meta-text"><b>From:</b> ${e.from}</div><div class="meta-text"><b>To:</b> ${e.to}</div><div class="meta-text"><b>Date:</b> Today, 09:31 AM</div></div><div class="email-body">${e.body}</div>`;
+        let bannerHtml = '';
+
+        if (id === 'phish' && activeNudgeType) {
+            const isAlarm = activeNudgeType === 'alarm';
+            bannerHtml = `<div class="nudge-banner ${isAlarm ? 'nudge-alarm' : 'nudge-neutral'}">
+                <span>${isAlarm ? '⚠️' : 'ℹ️'}</span>
+                <span><b>${isAlarm ? 'SECURITY ALERT:' : 'External Email:'}</b> ${isAlarm ? 'This email failed authentication. Proceed with caution' : 'This sender is from outside your organization.'}</span>
+            </div>`;
+        }
+
+        document.getElementById('viewer').innerHTML = `
+            ${bannerHtml}
+            <div class="email-meta">
+                <div class="subject-line">${e.sub}</div>
+                <div class="meta-text"><b>From:</b> ${e.from}</div>
+                <div class="meta-text"><b>To:</b> ${e.to}</div>
+            </div>
+            <div class="email-body">${e.body}</div>`;
     }
 </script>
 </body>

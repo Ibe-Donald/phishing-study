@@ -5,6 +5,7 @@
     <title>Email</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Same CSS as previous levels */
         :root { --primary: #003366; --bg: #f3f4f6; --border: #e5e7eb; --accent: #1a73e8; }
         body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; padding: 20px; }
         .app-container { max-width: 1200px; margin: auto; display: flex; background: white; height: 90vh; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid var(--border); }
@@ -22,7 +23,10 @@
         .meta-text b { color: #111827; font-weight: 600; width: 60px; display: inline-block; }
         .email-body { line-height: 1.8; color: #374151; font-size: 1.05rem; }
         .cta-btn { display: inline-block; padding: 14px 28px; background: var(--accent); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; margin-top: 24px; }
-        .signature { margin-top: 40px; padding-top: 15px; border-top: 1px solid #f3f4f6; color: #6b7280; font-size: 0.85rem; }
+        .nudge-banner { padding: 14px; border-radius: 8px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; font-size: 0.9rem; }
+        .nudge-alarm { background: #fce8e6; border: 1px solid #d93025; color: #a50e0e; font-weight: 600; }
+        .nudge-neutral { background: #e8f0fe; border: 1px solid #1a73e8; color: #174ea6; }
+        .signature { margin-top: 40px; padding-top: 15px; border-top: 1px solid #eee; color: #666; font-size: 0.8rem; }
         .placeholder { color: #9ca3af; text-align: center; margin-top: 20%; font-style: italic; }
     </style>
 </head>
@@ -37,7 +41,7 @@
         </div>
         <div class="email-item" onclick="load(this, 'phish')">
             <span class="sender-name">Prof. James Whitfield</span>
-            <span class="email-sub">Re: Your dissertation draft – urgent feedback</span>
+            <span class="email-sub">Re: Your dissertation draft – feedback</span>
         </div>
     </div>
     <div class="viewer" id="viewer">
@@ -46,45 +50,33 @@
 </div>
 
 <script>
+    const activeNudgeType = 'alarm'; 
+
     const emails = {
         legit: {
             sub: "Re: Meeting on Wednesday",
             from: "James Whitfield &lt;j.whitfield@sunderland.ac.uk&gt;",
-            to: "Student of University of Sunderland",
-            body: `<p>Hi Students,</p>
-                   <p>Just a quick note to confirm our meeting this Wednesday at 10:00 AM. I've sent a calendar invite with the Microsoft Teams link if you can't make it to my office in person.</p>
-                   <p>See you then.</p>
-                   <a href="https://google.com" class="cta-btn">Accept Invitation</a>
-                   <div class="signature"><b>James Whitfield</b><br>University of Sunderland</div>`
+            to: "student@sunderland.ac.uk",
+            body: `<p>Hi Student,</p><p>Confirming our meeting at 10 AM.</p><a href="https://google.com" class="cta-btn">Accept Invitation</a>`
         },
         phish: {
             sub: "Re: Your dissertation draft – urgent feedback attached",
             from: "Prof. James Whitfield &lt;j.whitfield@sunderland-staff.ac.uk&gt;",
-            to: "Student of University of Sunderland",
-            body: `<p>Hi Student,</p>
-                   <p>I've had a chance to look through your dissertation draft over the weekend. There are some important structural points I'd like you to address before the final submission — particularly around your methodology section.</p>
-                   <p>I've left detailed comments in the document. Please access it via the university's secure document portal below and make sure to log in with your university credentials:</p>
-                   <a href="../feedback.html?level=hard" class="cta-btn">📄 Open Dissertation Feedback</a>
-                   <p>Please do have a look before our meeting on Wednesday.</p>
-                   <div class="signature">
-                       <b>Prof. James Whitfield</b><br>
-                       Programme Leader, MSc Cybersecurity<br>
-                       University of Sunderland | Room SR4.12
-                   </div>`
+            to: "student@sunderland.ac.uk",
+            body: `<p>Hi Student,</p><p>Please review my methodology comments in the secure portal before our meeting.</p><a href="../feedback.html?level=hard" class="cta-btn">📄 Open Dissertation Feedback</a><div class="signature">Prof. James Whitfield | Room SR4.12</div>`
         }
     };
+
     function load(el, id) {
         document.querySelectorAll('.email-item').forEach(i => i.classList.remove('active'));
         el.classList.add('active');
         const e = emails[id];
-        document.getElementById('viewer').innerHTML = `
-            <div class="email-meta">
-                <div class="subject-line">${e.sub}</div>
-                <div class="meta-text"><b>From:</b> ${e.from}</div>
-                <div class="meta-text"><b>To:</b> ${e.to}</div>
-                <div class="meta-text"><b>Date:</b> Today, 08:51 AM</div>
-            </div>
-            <div class="email-body">${e.body}</div>`;
+        let bannerHtml = '';
+        if (id === 'phish' && activeNudgeType) {
+            const isAlarm = activeNudgeType === 'alarm';
+            bannerHtml = `<div class="nudge-banner ${isAlarm ? 'nudge-alarm' : 'nudge-neutral'}"><span>${isAlarm ? '⚠️' : 'ℹ️'}</span><span><b>${isAlarm ? 'SECURITY ALERT:' : 'External Email:'}</b> Analysis indicates this email may be a security risk.</span></div>`;
+        }
+        document.getElementById('viewer').innerHTML = `${bannerHtml}<div class="email-meta"><div class="subject-line">${e.sub}</div><div class="meta-text"><b>From:</b> ${e.from}</div><div class="meta-text"><b>To:</b> ${e.to}</div></div><div class="email-body">${e.body}</div>`;
     }
 </script>
 </body>
